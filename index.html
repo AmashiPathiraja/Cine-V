@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CineVault - Discover Movies</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="custom-scrollbar">
+  <!-- Navigation -->
+  <nav class="glass-effect sticky top-0 z-50 px-6 py-4">
+    <div class="container mx-auto flex justify-between items-center">
+      <h1 class="brand-font text-4xl glow-text flex items-center">
+        <i class="fas fa-film mr-3 text-green-400"></i>
+        CINEVAULT
+      </h1>
+      <div class="flex gap-6 items-center">
+        <button onclick="showHome()" class="hover:text-green-400 transition-colors">
+          <i class="fas fa-home mr-2"></i>Home
+        </button>
+        <button onclick="showTopRated()" class="hover:text-green-400 transition-colors">
+          <i class="fas fa-star mr-2"></i>Top Rated
+        </button>
+        <button onclick="discoverRandom()" class="px-6 py-2 bg-gradient-to-r from-green-600 to-green-500 rounded-full hover:from-green-500 hover:to-green-400 transition-all pulse-animation">
+          <i class="fas fa-dice mr-2"></i>Discover
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <div id="heroSection" class="container mx-auto px-6 py-12">
+    <div class="text-center mb-12 slide-in">
+      <h2 class="brand-font text-6xl mb-4 glow-text">EXPLORE THE WORLD OF CINEMA</h2>
+      <p class="text-xl text-green-300 opacity-90">Search millions of movies, discover hidden gems</p>
+    </div>
+
+    <!-- Search Controls -->
+    <div class="max-w-4xl mx-auto space-y-6 mb-12">
+      <!-- Title Search -->
+      <div class="glass-effect rounded-2xl p-6">
+        <h3 class="text-lg font-semibold mb-4 text-green-300">
+          <i class="fas fa-search mr-2"></i>Search by Title
+        </h3>
+        <div class="flex gap-3">
+          <input id="titleSearch" type="text" placeholder="Enter exact movie title..." class="flex-1 px-5 py-3 bg-black/30 border border-green-500/30 rounded-xl text-white placeholder-gray-400 search-glow transition-all">
+          <button onclick="searchByTitle()" class="px-8 py-3 bg-gradient-to-r from-green-600 to-green-500 rounded-xl hover:from-green-500 hover:to-green-400 transition-all">
+            <i class="fas fa-search"></i> Search
+          </button>
+        </div>
+      </div>
+
+      <!-- Keyword Search -->
+      <div class="glass-effect rounded-2xl p-6">
+        <h3 class="text-lg font-semibold mb-4 text-green-300">
+          <i class="fas fa-tags mr-2"></i>Browse by Keyword
+        </h3>
+        <div class="flex gap-3">
+          <input id="keywordSearch" type="text" placeholder="Enter keywords (e.g., batman, love, war)..." class="flex-1 px-5 py-3 bg-black/30 border border-green-500/30 rounded-xl text-white placeholder-gray-400 search-glow transition-all">
+          <button onclick="searchByKeyword()" class="px-8 py-3 bg-gradient-to-r from-green-600 to-green-500 rounded-xl hover:from-green-500 hover:to-green-400 transition-all">
+            <i class="fas fa-search"></i> Browse
+          </button>
+        </div>
+      </div>
+
+      <!-- IMDb ID Search -->
+      <div class="glass-effect rounded-2xl p-6">
+        <h3 class="text-lg font-semibold mb-4 text-green-300">
+          <i class="fas fa-fingerprint mr-2"></i>Search by IMDb ID
+        </h3>
+        <div class="flex gap-3">
+          <input id="imdbSearch" type="text" placeholder="Enter IMDb ID (e.g., tt0816692)..." class="flex-1 px-5 py-3 bg-black/30 border border-green-500/30 rounded-xl text-white placeholder-gray-400 search-glow transition-all">
+          <button onclick="searchByImdbId()" class="px-8 py-3 bg-gradient-to-r from-green-600 to-green-500 rounded-xl hover:from-green-500 hover:to-green-400 transition-all">
+            <i class="fas fa-search"></i> Find
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Genre Buttons -->
+    <div class="flex flex-wrap justify-center gap-3 mb-12">
+      <button onclick="searchByKeyword('action')" class="px-6 py-2 glass-effect rounded-full hover:bg-green-600/30 transition-all"><i class="fas fa-explosion mr-2"></i>Action</button>
+      <button onclick="searchByKeyword('comedy')" class="px-6 py-2 glass-effect rounded-full hover:bg-green-600/30 transition-all"><i class="fas fa-laugh mr-2"></i>Comedy</button>
+      <button onclick="searchByKeyword('drama')" class="px-6 py-2 glass-effect rounded-full hover:bg-green-600/30 transition-all"><i class="fas fa-theater-masks mr-2"></i>Drama</button>
+      <button onclick="searchByKeyword('horror')" class="px-6 py-2 glass-effect rounded-full hover:bg-green-600/30 transition-all"><i class="fas fa-ghost mr-2"></i>Horror</button>
+      <button onclick="searchByKeyword('romance')" class="px-6 py-2 glass-effect rounded-full hover:bg-green-600/30 transition-all"><i class="fas fa-heart mr-2"></i>Romance</button>
+      <button onclick="searchByKeyword('sci-fi')" class="px-6 py-2 glass-effect rounded-full hover:bg-green-600/30 transition-all"><i class="fas fa-rocket mr-2"></i>Sci-Fi</button>
+    </div>
+  </div>
+
+  <!-- Loader -->
+  <div id="loader" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center z-50">
+    <div class="loader"></div>
+  </div>
+
+  <!-- Results Section -->
+  <div id="resultsSection" class="container mx-auto px-6 py-8 hidden">
+    <h2 class="brand-font text-4xl mb-8 text-center glow-text"><i class="fas fa-film mr-3"></i>SEARCH RESULTS</h2>
+    <div id="movieResults" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+  </div>
+
+  <!-- Movie Modal -->
+  <div id="movieModal" class="hidden fixed inset-0 bg-black/80 flex items-center justify-center z-50 p-4">
+    <div class="glass-effect max-w-4xl w-full max-h-[90vh] overflow-y-auto rounded-2xl p-8 relative custom-scrollbar">
+      <button onclick="closeModal()" class="absolute top-4 right-4 text-3xl hover:text-green-400 transition-colors"><i class="fas fa-times"></i></button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <!-- Top Rated Section -->
+  <div id="topRatedSection" class="container mx-auto px-6 py-8 hidden">
+    <h2 class="brand-font text-4xl mb-8 text-center glow-text"><i class="fas fa-trophy mr-3"></i>TOP RATED MOVIES</h2>
+    <div id="topRatedMovies" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+  </div>
+
+  <!-- Custom JS -->
+  <script src="script.js"></script>
+</body>
+</html>
